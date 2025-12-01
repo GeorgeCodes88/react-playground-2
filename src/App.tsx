@@ -1,3 +1,5 @@
+import React, { useState } from "react";
+
 function Button() {
   return <button>Click Me</button>
 }
@@ -9,6 +11,7 @@ const products = [
   { title: 'Garlic', id: 2, isFruit: false },
   { title: 'Apple', id: 3, isFruit: true },
 ];
+
 // function anotherbutton(){}
 // export { Button, anotherbutton }      ! named export you have to import with {} and the same name as the component
 // export default Button                 ! when usuing default export you can import without {} and can rename it
@@ -18,6 +21,16 @@ const products = [
 
 
 function App() {
+  const [count, setCount] = useState(0);
+  const handleIncrement = () => {
+  setCount(prevCount => prevCount + 1);
+}
+const handleDecrement = () => {
+    setCount(count > 0 ? count - 1 : 0);
+  };
+const handleReset = () => {
+    setCount(0);
+  }
   const listItems = products.map(product =>
     <li
       key={product.id}
@@ -42,6 +55,10 @@ function App() {
         loggedIn ? <h2>yes you are logged in</h2> : <h2>no you are not logged in</h2>
       }
       <Button />
+      <p>{count}</p>
+      <button onClick={handleIncrement}>Increment</button>
+      <button onClick={handleDecrement}>Decrement</button>
+      <button onClick={handleReset}>Reset</button>
       {
         products.map((product) => (
         <div key={product.id}>
